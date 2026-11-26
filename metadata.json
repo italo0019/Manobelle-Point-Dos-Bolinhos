@@ -1,0 +1,6 @@
+{
+  "name": "Menu Manobelle Point dos Bolinhos",
+  "description": "Cardápio digital da Manobelle Point dos Bolinhos em Cacha Pregos, Vera Cruz – BA. Bolinhos de frutos do mar, petiscos, pastéis e bebidas geladas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

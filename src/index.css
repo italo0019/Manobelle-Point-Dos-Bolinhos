@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root {
+  /* Beach Premium — Sunlit Dune Sand, Warm Earthy Clay, Driftwood & Palm Leaf */
+  --bg-canvas: 34 32% 91%;
+  --bg-surface: 36 38% 96%;
+  --bg-surface-elevated: 32 28% 85%;
+  --border-hairline: 28 22% 24% / 0.13;
+  --border-hairline-strong: 28 22% 24% / 0.25;
+  --text-primary: 26 20% 12%;
+  --text-secondary: 28 16% 31%;
+  --text-muted: 30 12% 44%;
+  --earth-warm: 24 44% 44%;
+  --earth-soft: 28 38% 82%;
+  --accent-primary: 144 65% 27%;
+  --accent-primary-hover: 144 65% 22%;
+  --accent-primary-soft: 144 65% 27% / 0.1;
+  --accent-foreground: 210 40% 98%;
+  --danger: 0 70% 45%;
+}
+
+@theme {
+  --color-canvas: hsl(var(--bg-canvas));
+  --color-surface: hsl(var(--bg-surface));
+  --color-surface-elevated: hsl(var(--bg-surface-elevated));
+  --color-hairline: hsl(var(--border-hairline));
+  --color-hairline-strong: hsl(var(--border-hairline-strong));
+  --color-ice: hsl(var(--text-primary));
+  --color-ice-secondary: hsl(var(--text-secondary));
+  --color-ice-muted: hsl(var(--text-muted));
+  --color-earth: hsl(var(--earth-warm));
+  --color-earth-soft: hsl(var(--earth-soft));
+  --color-leaf: hsl(var(--accent-primary));
+  --color-leaf-hover: hsl(var(--accent-primary-hover));
+  --color-leaf-soft: hsl(var(--accent-primary-soft));
+  --color-leaf-foreground: hsl(var(--accent-foreground));
+  --color-danger: hsl(var(--danger));
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: hsl(var(--bg-canvas));
+    color: hsl(var(--text-primary));
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: hsl(var(--bg-canvas));
+    background-image:
+      radial-gradient(ellipse 72% 42% at 88% 4%, hsla(26, 52%, 62%, 0.11), transparent 65%),
+      radial-gradient(ellipse 65% 40% at 10% 30%, hsla(34, 48%, 78%, 0.42), transparent 72%),
+      radial-gradient(ellipse 50% 35% at 85% 75%, hsla(144, 45%, 36%, 0.05), transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='sand'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23sand)' opacity='0.042'/%3E%3C/svg%3E");
+    color: hsl(var(--text-primary));
+    overflow-x: hidden;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: hsl(var(--accent-primary));
+    color: hsl(var(--accent-foreground));
+  }
+}
+
+.bg-palm-weave {
+  background-color: hsl(var(--bg-surface));
+  background-image:
+    repeating-linear-gradient(
+      135deg,
+      hsla(28, 30%, 38%, 0.028) 0px,
+      hsla(28, 30%, 38%, 0.028) 1px,
+      transparent 1px,
+      transparent 16px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      hsla(24, 34%, 44%, 0.02) 0px,
+      hsla(24, 34%, 44%, 0.02) 1px,
+      transparent 1px,
+      transparent 16px
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
